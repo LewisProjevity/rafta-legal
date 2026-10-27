@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reset Password · Rafta</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body><div class="wrap">
+<header><a href="/"><img src="/emblem.svg" width="36" height="36" alt=""> Rafta</a></header>
+<!-- Web fallback for password reset when the app isn't installed on this device. -->
+<h1>Choose a new password</h1>
+<p id="working" class="muted">Checking your link…</p>
+<form id="form" hidden>
+  <label for="pw">New password</label>
+  <input id="pw" type="password" autocomplete="new-password" minlength="8" required aria-describedby="pw-hint">
+  <p id="pw-hint" class="muted" style="font-size:14px;margin:6px 0 0">At least 8 characters.</p>
+  <div id="form-error" class="notice error" role="alert" hidden></div>
+  <button type="submit">Save new password</button>
+</form>
+<div id="ok" hidden>
+  <div class="notice">Your new password is saved.</div>
+  <p>Open Rafta on your phone and sign in with it.</p>
+</div>
+<div id="fail" hidden>
+  <div class="notice error" role="alert">This link has expired or has already been used.</div>
+  <p>Open Rafta, tap <b>Forgot your password?</b> and we’ll send a new link.</p>
+</div>
+<footer><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a><a href="/delete-account">Delete account</a><br>Rafta is made by Projevity Pty Ltd (ACN 696 573 154), Queensland, Australia, with Seeka Touring.</footer>
+</div>
+<script src="/auth/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.min.js"></script>
+<script>
+(async () => {
+  const $ = (id) => document.getElementById(id)
+  const show = (id) => { ['working', 'form', 'ok', 'fail'].forEach((x) => $(x).hidden = x !== id) }
+  const tokenHash = new URLSearchParams(location.search).get('token_hash')
+  history.replaceState(null, '', location.pathname)
+  if (!tokenHash) return show('fail')
+  const c = window.RAFTA
+  const sb = supabase.createClient(c.supabaseUrl, c.supabaseAnonKey, { auth: { persistSession: false } })
+  const { error } = await sb.auth.verifyOtp({ token_hash: tokenHash, type: 'recovery' })
+  if (error) return show('fail')
+  show('form')
+  $('form').addEventListener('submit', async (e) => {
+    e.preventDefault()
+    const pw = $('pw').value
+    const err = $('form-error')
+    if (pw.length < 8) { err.textContent = 'Choose a password with at least 8 characters.'; err.hidden = false; return }
+    const btn = e.submitter; btn.disabled = true
+    const { error } = await sb.auth.updateUser({ password: pw })
+    btn.disabled = false
+    if (error) { err.textContent = 'That didn’t work. Please try again.'; err.hidden = false; return }
+    await sb.auth.signOut()
+    show('ok')
+  })
+})()
+</script>
+</body></html>

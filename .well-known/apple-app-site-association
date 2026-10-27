@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["VPA9CQ3HW7.com.projevity.rafta"],
+        "components": [
+          { "/": "/auth/*", "comment": "Email confirmation and password reset" }
+        ]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": ["VPA9CQ3HW7.com.projevity.rafta"]
+  }
+}

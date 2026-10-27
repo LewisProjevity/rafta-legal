@@ -1,0 +1,39 @@
+/* Shared styles for the public site. Same tokens as the app (src/design/tokens.css). */
+@font-face { font-family: "Syne"; font-weight: 800; font-display: swap; src: url(/fonts/syne-800.woff2) format("woff2"); }
+@font-face { font-family: "M PLUS 1"; font-weight: 400; font-display: swap; src: url(/fonts/mplus1-400.woff2) format("woff2"); }
+@font-face { font-family: "M PLUS 1"; font-weight: 700; font-display: swap; src: url(/fonts/mplus1-700.woff2) format("woff2"); }
+:root {
+  --bg: #f7f7f9; --surface: #fff; --ink: #262b33; --muted: #5a6069; --line: #dcdee4;
+  --primary: #f4b400; --on-primary: #1e2228; --accent-ink: #8a6500; --soft: #fdf3d6;
+  --water: #2f6f7e; --danger: #b3261e;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15181d; --surface: #1e2228; --ink: #ebebeb; --muted: #a3a9b2; --line: #2f353d;
+    --primary: #e5a62f; --on-primary: #1a1405; --accent-ink: #e5a62f; --soft: #3a2e12;
+    --water: #7cc3cf; --danger: #ff8a80;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 "M PLUS 1", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+.wrap { max-width: 660px; margin: 0 auto; padding: 32px 16px 64px; }
+header { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; font: 800 21px/1 "Syne", sans-serif; }
+header a { color: inherit; text-decoration: none; display: flex; align-items: center; gap: 12px; }
+h1, h2 { font-family: "Syne", "M PLUS 1", sans-serif; font-weight: 800; letter-spacing: -0.01em; }
+h1 { font-size: 30px; line-height: 1.15; margin: 0 0 12px; }
+h2 { font-size: 21px; line-height: 1.25; margin: 32px 0 8px; }
+h3 { font-size: 17px; margin: 20px 0 6px; }
+.muted { color: var(--muted); }
+a { color: var(--accent-ink); font-weight: 700; }
+label { display: block; font-weight: 700; margin: 16px 0 6px; }
+input { width: 100%; min-height: 48px; border: 2px solid var(--line); border-radius: 14px; padding: 0 14px; font: inherit; background: var(--surface); color: var(--ink); }
+input:focus { outline: none; border-color: var(--ink); }
+button, .btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; margin-top: 16px; border: 0; border-radius: 14px; background: var(--primary); color: var(--on-primary); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+button:disabled { opacity: .5; }
+.notice { border-radius: 14px; padding: 14px 16px; margin: 16px 0; background: var(--soft); }
+.notice.error { background: transparent; border: 2px solid var(--danger); }
+.notice.water { background: transparent; border-left: 4px solid var(--water); border-radius: 4px; }
+footer { margin-top: 48px; font-size: 14px; color: var(--muted); }
+footer a { color: var(--muted); font-weight: 500; margin-right: 12px; }
+[hidden] { display: none !important; }
