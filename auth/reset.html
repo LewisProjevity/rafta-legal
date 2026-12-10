@@ -10,7 +10,7 @@
 <body><div class="wrap">
 <header><a href="/"><img src="/emblem.svg" width="36" height="36" alt=""> Rafta</a></header>
 <!-- Web fallback for password reset when the app isn't installed on this device. -->
-<h1>Choose a new password</h1>
+<h1 id="title">Choose a new password</h1>
 <p id="working" class="muted">Checking your link…</p>
 <form id="form" hidden>
   <label for="pw">New password</label>
@@ -20,7 +20,7 @@
   <button type="submit">Save new password</button>
 </form>
 <div id="ok" hidden>
-  <div class="notice">Your new password is saved.</div>
+  <div class="notice success">Your new password is saved.</div>
   <p>Open Rafta on your phone and sign in with it.</p>
 </div>
 <div id="fail" hidden>
@@ -34,7 +34,11 @@
 <script>
 (async () => {
   const $ = (id) => document.getElementById(id)
-  const show = (id) => { ['working', 'form', 'ok', 'fail'].forEach((x) => $(x).hidden = x !== id) }
+  const show = (id) => {
+    ['working', 'form', 'ok', 'fail'].forEach((x) => $(x).hidden = x !== id)
+    if (id === 'ok') $('title').textContent = 'Password changed'
+    if (id === 'fail') $('title').textContent = 'That link didn’t work'
+  }
   const tokenHash = new URLSearchParams(location.search).get('token_hash')
   history.replaceState(null, '', location.pathname)
   if (!tokenHash) return show('fail')

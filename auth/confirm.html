@@ -11,10 +11,10 @@
 <header><a href="/"><img src="/emblem.svg" width="36" height="36" alt=""> Rafta</a></header>
 <!-- Shown when the link is opened somewhere the app isn't installed (e.g. a laptop).
      On a phone with the app, Universal Links / App Links open the app instead. -->
-<h1>Confirming your email</h1>
+<h1 id="title">Confirming your email</h1>
 <p id="working" class="muted">One moment…</p>
 <div id="ok" hidden>
-  <div class="notice">Your email is confirmed.</div>
+  <div class="notice success">Your email is confirmed.</div>
   <p>Open Rafta on your phone and sign in with your email and password.</p>
 </div>
 <div id="fail" hidden>
@@ -27,7 +27,11 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.min.js"></script>
 <script>
 (async () => {
-  const show = (id) => { document.getElementById('working').hidden = true; document.getElementById(id).hidden = false }
+  const show = (id) => {
+    document.getElementById('working').hidden = true
+    document.getElementById(id).hidden = false
+    document.getElementById('title').textContent = id === 'ok' ? 'You’re all set' : 'That link didn’t work'
+  }
   const tokenHash = new URLSearchParams(location.search).get('token_hash')
   if (!tokenHash) return show('fail')
   const c = window.RAFTA
