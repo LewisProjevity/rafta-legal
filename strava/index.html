@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strava · Rafta</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body><div class="wrap">
+<header><a href="/"><img src="/emblem.svg" width="36" height="36" alt=""> Rafta</a></header>
+<h1 id="title">Strava</h1>
+<p id="message"></p>
+<p class="muted">Close this page (Done, top left) to go back to Rafta.</p>
+<script>
+  const messages = {
+    connected: ['Strava is connected', 'You can now send trips to Strava from a trip in Rafta.'],
+    denied: ['Strava wasn’t connected', 'You chose not to allow access. Nothing was shared.'],
+    scope: ['Strava wasn’t connected', 'Rafta needs permission to upload activities. Try again and leave that box ticked.'],
+    expired: ['That link has expired', 'Start again from Rafta: You › Strava.'],
+    error: ['Something went wrong', 'Strava couldn’t be connected. Please try again later from You › Strava.'],
+  }
+  const m = messages[new URLSearchParams(location.search).get('result')] ?? messages.error
+  document.getElementById('title').textContent = m[0]
+  document.getElementById('message').textContent = m[1]
+  document.title = m[0] + ' · Rafta'
+</script>
+</div></body>
+</html>
