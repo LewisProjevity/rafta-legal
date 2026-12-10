@@ -91,6 +91,14 @@ your phone's settings. Without it you can still browse rivers, but you can't rec
     always left off, so it doesn't show where you start or finish, and routes shorter than 1.5&nbsp;km aren't
     shown at all. A trip's notes and photos are never shared.</li>
 </ul>
+<h3>Level alerts (only if you set one)</h3>
+<ul>
+  <li><strong>Your alerts:</strong> the river gauges you've asked to hear about and the level range for each.
+    Only you can see them.</li>
+  <li><strong>A notification token</strong> for your phone, which Apple or Google give the app when you allow
+    notifications. We use it only to send your level alerts. It's removed when you sign out, and you can turn
+    notifications off at any time in your phone's settings.</li>
+</ul>
 <h3>Health and fitness apps (only if you connect them)</h3>
 <ul>
   <li><strong>Apple Health</strong> (iPhone) or <strong>Health Connect</strong> (Android): when you tap
@@ -146,7 +154,9 @@ provide their service to us.</p>
     personal details and locations removed as described above. Sentry is set not to store IP addresses.</li>
   <li><strong>Resend</strong>: sends our emails. It receives your email address and the message.</li>
   <li><strong>Apple</strong> and <strong>Google</strong>: sign-in if you choose "Continue with Apple" or "Continue
-    with Google", app distribution, and Apple Health or Health Connect if you connect them.</li>
+    with Google", app distribution, Apple Health or Health Connect if you connect them, and delivering level
+    alert notifications (Apple Push Notification service and Firebase Cloud Messaging). For an alert they
+    receive your phone's notification token and the message, such as a river's name and level.</li>
   <li><strong>GitHub</strong>: hosts this website. Like most web hosts, it may log visitors' IP addresses for
     security.</li>
 </ul>
@@ -164,6 +174,8 @@ overseas, we use providers with contractual privacy protections.</p>
 <h2>6. How long we keep it</h2>
 <ul>
   <li><strong>Your account, trips and routes:</strong> until you delete them or your account.</li>
+  <li><strong>Level alerts:</strong> until you remove them or delete your account. A phone's notification
+    token is removed when you sign out of that phone or Apple or Google tell us it no longer works.</li>
   <li><strong>Crash reports:</strong> up to 90 days.</li>
   <li><strong>Backups:</strong> our database is backed up daily, and backups are kept for 7 days. Deleted
     information disappears from backups within 7 days of deletion.</li>
