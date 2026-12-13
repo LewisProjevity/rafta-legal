@@ -184,6 +184,9 @@ provide their service to us.</p>
     including routes and photos, is stored on Amazon Web Services in <strong>Sydney, Australia</strong>.</li>
   <li><strong>Our map provider</strong>: when you view a map, your phone downloads map images from them. They
     see your IP address and the area of the map you're viewing, but not who you are or your routes.</li>
+  <li><strong>Elevation data</strong>: to show how far a measured or planned route drops, our server looks up
+    heights along it in the public Copernicus elevation map (hosted on Amazon Web Services). Only the map
+    squares are requested, not your route, your IP address or who you are, and we don't keep the points.</li>
   <li><strong>Sentry</strong>: crash reports, stored in the <strong>European Union</strong> (Frankfurt), with
     personal details and locations removed as described above. Sentry is set not to store IP addresses.</li>
   <li><strong>Resend</strong>: sends our emails. It receives your email address and the message.</li>
