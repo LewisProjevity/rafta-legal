@@ -1,0 +1,176 @@
+{
+  "build": "20261209",
+  "minzoom": 9,
+  "maxzoom": 13,
+  "packs": {
+    "nsw": {
+      "name": "New South Wales and ACT",
+      "bytes": 175627517,
+      "parts": [
+        {
+          "file": "nsw/part-aa",
+          "bytes": 41943040,
+          "url": "https://github.com/LewisProjevity/rafta-legal/releases/download/maps-20261209/nsw-part-aa"
+        },
+        {
+          "file": "nsw/part-ab",
+          "bytes": 41943040,
+          "url": "https://github.com/LewisProjevity/rafta-legal/releases/download/maps-20261209/nsw-part-ab"
+        },
+        {
+          "file": "nsw/part-ac",
+          "bytes": 41943040,
+          "url": "https://github.com/LewisProjevity/rafta-legal/releases/download/maps-20261209/nsw-part-ac"
+        },
+        {
+          "file": "nsw/part-ad",
+          "bytes": 41943040,
+          "url": "https://github.com/LewisProjevity/rafta-legal/releases/download/maps-20261209/nsw-part-ad"
+        },
+        {
+          "file": "nsw/part-ae",
+          "bytes": 7855357,
+          "url": "https://github.com/LewisProjevity/rafta-legal/releases/download/maps-20261209/nsw-part-ae"
+        }
+      ]
+    },
+    "vic": {
+      "name": "Victoria",
+      "bytes": 115992057,
+      "parts": [
+        {
+          "file": "vic/part-aa",
+          "bytes": 41943040,
+          "url": "https://github.com/LewisProjevity/rafta-legal/releases/download/maps-20261209/vic-part-aa"
+        },
+        {
+          "file": "vic/part-ab",
+          "bytes": 41943040,
+          "url": "https://github.com/LewisProjevity/rafta-legal/releases/download/maps-20261209/vic-part-ab"
+        },
+        {
+          "file": "vic/part-ac",
+          "bytes": 32105977,
+          "url": "https://github.com/LewisProjevity/rafta-legal/releases/download/maps-20261209/vic-part-ac"
+        }
+      ]
+    },
+    "qld": {
+      "name": "Queensland",
+      "bytes": 115756216,
+      "parts": [
+        {
+          "file": "qld/part-aa",
+          "bytes": 41943040,
+          "url": "https://github.com/LewisProjevity/rafta-legal/releases/download/maps-20261209/qld-part-aa"
+        },
+        {
+          "file": "qld/part-ab",
+          "bytes": 41943040,
+          "url": "https://github.com/LewisProjevity/rafta-legal/releases/download/maps-20261209/qld-part-ab"
+        },
+        {
+          "file": "qld/part-ac",
+          "bytes": 31870136,
+          "url": "https://github.com/LewisProjevity/rafta-legal/releases/download/maps-20261209/qld-part-ac"
+        }
+      ]
+    },
+    "tas": {
+      "name": "Tasmania",
+      "bytes": 30034497,
+      "parts": [
+        {
+          "file": "tas/part-aa",
+          "bytes": 30034497,
+          "url": "https://github.com/LewisProjevity/rafta-legal/releases/download/maps-20261209/tas-part-aa"
+        }
+      ]
+    },
+    "sa": {
+      "name": "South Australia",
+      "bytes": 46385424,
+      "parts": [
+        {
+          "file": "sa/part-aa",
+          "bytes": 41943040,
+          "url": "https://github.com/LewisProjevity/rafta-legal/releases/download/maps-20261209/sa-part-aa"
+        },
+        {
+          "file": "sa/part-ab",
+          "bytes": 4442384,
+          "url": "https://github.com/LewisProjevity/rafta-legal/releases/download/maps-20261209/sa-part-ab"
+        }
+      ]
+    },
+    "wa": {
+      "name": "Western Australia",
+      "bytes": 92984335,
+      "parts": [
+        {
+          "file": "wa/part-aa",
+          "bytes": 41943040,
+          "url": "https://github.com/LewisProjevity/rafta-legal/releases/download/maps-20261209/wa-part-aa"
+        },
+        {
+          "file": "wa/part-ab",
+          "bytes": 41943040,
+          "url": "https://github.com/LewisProjevity/rafta-legal/releases/download/maps-20261209/wa-part-ab"
+        },
+        {
+          "file": "wa/part-ac",
+          "bytes": 9098255,
+          "url": "https://github.com/LewisProjevity/rafta-legal/releases/download/maps-20261209/wa-part-ac"
+        }
+      ]
+    },
+    "nt": {
+      "name": "Northern Territory",
+      "bytes": 21965818,
+      "parts": [
+        {
+          "file": "nt/part-aa",
+          "bytes": 21965818,
+          "url": "https://github.com/LewisProjevity/rafta-legal/releases/download/maps-20261209/nt-part-aa"
+        }
+      ]
+    },
+    "nzn": {
+      "name": "North Island",
+      "bytes": 96621003,
+      "parts": [
+        {
+          "file": "nzn/part-aa",
+          "bytes": 41943040,
+          "url": "https://github.com/LewisProjevity/rafta-legal/releases/download/maps-20261209/nzn-part-aa"
+        },
+        {
+          "file": "nzn/part-ab",
+          "bytes": 41943040,
+          "url": "https://github.com/LewisProjevity/rafta-legal/releases/download/maps-20261209/nzn-part-ab"
+        },
+        {
+          "file": "nzn/part-ac",
+          "bytes": 12734923,
+          "url": "https://github.com/LewisProjevity/rafta-legal/releases/download/maps-20261209/nzn-part-ac"
+        }
+      ]
+    },
+    "nzs": {
+      "name": "South Island",
+      "bytes": 79161419,
+      "parts": [
+        {
+          "file": "nzs/part-aa",
+          "bytes": 41943040,
+          "url": "https://github.com/LewisProjevity/rafta-legal/releases/download/maps-20261209/nzs-part-aa"
+        },
+        {
+          "file": "nzs/part-ab",
+          "bytes": 37218379,
+          "url": "https://github.com/LewisProjevity/rafta-legal/releases/download/maps-20261209/nzs-part-ab"
+        }
+      ]
+    }
+  }
+}
