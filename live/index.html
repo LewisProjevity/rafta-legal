@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Follow a trip live · Rafta</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css"
+  integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
+<style>
+  #map { height: 55vh; min-height: 280px; border-radius: 14px; border: 1px solid var(--line); margin: 16px 0; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0; text-align: center; }
+  .stats div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 4px; }
+  .stats dt { font-size: 14px; color: var(--muted); }
+  .stats dd { margin: 0; font-weight: 700; font-size: 20px; }
+  .status { font-weight: 700; font-size: 20px; margin: 8px 0 0; }
+  .stale { color: var(--danger); }
+  .coords { font-variant-numeric: tabular-nums; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .row .btn { flex: 1 1 200px; }
+  .btn.secondary { background: var(--surface); color: var(--ink); border: 2px solid var(--line); }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--water); margin-right: 8px; }
+  @media (prefers-reduced-motion: no-preference) { .dot.on { animation: pulse 2s infinite; } }
+  @keyframes pulse { 50% { opacity: .35; } }
+</style>
+</head>
+<body><div class="wrap">
+<header><a href="/"><img src="/emblem.svg" width="36" height="36" alt=""> Rafta</a></header>
+
+<div id="loading"><h1>Following a trip</h1><p class="muted">One moment…</p></div>
+
+<div id="gone" hidden>
+  <h1>This link has ended</h1>
+  <p>The trip finished more than 2 hours ago, the link is wrong, or it’s been 3 days since the last
+    update. Ask the person who sent it for a new one.</p>
+  <p class="muted">If you’re worried about someone who is overdue, call 000 (in New Zealand, 111) and
+    ask for the police.</p>
+</div>
+
+<div id="live" hidden>
+  <h1 id="title">Following</h1>
+  <p class="status" role="status" aria-live="polite"><span id="dot" class="dot" aria-hidden="true"></span><span id="status"></span></p>
+  <p id="sub" class="muted"></p>
+  <div id="map" role="img" aria-label="Map of where they are and the route so far"></div>
+  <dl class="stats">
+    <div><dt>Speed</dt><dd id="speed">–</dd></div>
+    <div><dt>Distance</dt><dd id="dist">–</dd></div>
+    <div><dt>Moving time</dt><dd id="time">–</dd></div>
+  </dl>
+  <p><strong>Last seen at</strong> <span id="coords" class="coords"></span></p>
+  <div class="row">
+    <a id="maps" class="btn" href="#" target="_blank" rel="noopener">Open in Maps</a>
+    <button id="copy" class="btn secondary" type="button">Copy coordinates</button>
+  </div>
+  <div id="worried" class="notice" hidden>
+    <strong>No update for a while.</strong> This is common on rivers and in gorges with no phone
+    signal. If they’re overdue and you’re worried, call 000 (in New Zealand, 111), ask for the police,
+    and give the coordinates above and the time they were last seen.
+  </div>
+  <p class="muted">The page updates by itself every 30 seconds. Positions come from their phone’s GPS
+    and are sent when it has signal.</p>
+</div>
+
+<footer><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a><br>Rafta is made by Projevity Pty Ltd (ACN 696 573 154), Queensland, Australia, with Seeka Touring.</footer>
+</div>
+<script src="/auth/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.min.js"
+  integrity="sha384-WgXwGL6fUsYJWNaKJgVbrJKGRQwc1vieh2oy4kw9nXqpNDz3tdSsqEYUgeHD/NuF" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js"
+  integrity="sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL" crossorigin="anonymous"></script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id)
+  const token = location.hash.slice(1)
+  const c = window.RAFTA
+  const sb = supabase.createClient(c.supabaseUrl, c.supabaseAnonKey, { auth: { persistSession: false } })
+  const WORD = { paddle: 'paddling', walk: 'walking', portage: 'carrying their boat' } // by the mode they've picked
+  let map = null, last = null, fitted = false
+
+  const ago = (iso) => {
+    const min = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000))
+    if (min < 2) return 'just now'
+    if (min < 60) return min + ' min ago'
+    const h = Math.floor(min / 60), m = min % 60
+    return h < 24 ? h + ' h ' + (m ? m + ' min ' : '') + 'ago' : Math.round(h / 24) + ' days ago'
+  }
+  const clock = (iso) => new Date(iso).toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit' })
+  const day = (iso) => new Date(iso).toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' })
+  const dur = (s) => { const h = Math.floor(s / 3600), m = Math.round((s % 3600) / 60); return h ? h + ' h ' + m + ' min' : m + ' min' }
+  const km = (m) => m >= 1000 ? (m / 1000).toFixed(1) + ' km' : Math.round(m) + ' m'
+
+  function show(id) { for (const x of ['loading', 'gone', 'live']) $(x).hidden = x !== id }
+
+  function draw(v) {
+    const here = [v.lng, v.lat]
+    const trail = { type: 'Feature', geometry: { type: 'LineString', coordinates: v.trail } }
+    if (!map) {
+      map = new maplibregl.Map({
+        container: 'map', style: 'https://tiles.openfreemap.org/styles/liberty',
+        center: here, zoom: 13, attributionControl: { compact: true },
+      })
+      map.addControl(new maplibregl.NavigationControl({ showCompass: false }))
+      map.on('load', () => {
+        map.addSource('trail', { type: 'geojson', data: trail })
+        map.addLayer({ id: 'trail-case', type: 'line', source: 'trail', paint: { 'line-color': '#ffffff', 'line-width': 7 }, layout: { 'line-cap': 'round', 'line-join': 'round' } })
+        map.addLayer({ id: 'trail', type: 'line', source: 'trail', paint: { 'line-color': '#2f6f7e', 'line-width': 4 }, layout: { 'line-cap': 'round', 'line-join': 'round' } })
+        fit(v)
+      })
+      const el = document.createElement('div')
+      el.style.cssText = 'width:22px;height:22px;border-radius:50%;background:#2f6f7e;border:4px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.4)'
+      last = new maplibregl.Marker({ element: el }).setLngLat(here).addTo(map)
+    } else {
+      last.setLngLat(here)
+      map.getSource('trail')?.setData(trail)
+    }
+  }
+  function fit(v) {
+    if (fitted || v.trail.length < 2) return
+    const b = new maplibregl.LngLatBounds()
+    v.trail.forEach((p) => b.extend(p)); b.extend([v.lng, v.lat])
+    map.fitBounds(b, { padding: { top: 40, left: 40, right: 60, bottom: 60 }, maxZoom: 15, duration: 0 })
+    fitted = true
+  }
+
+  async function load() {
+    if (!/^[0-9a-f]{32}$/.test(token)) return show('gone')
+    const { data: v, error } = await sb.rpc('live_share_view', { p_token: token })
+    if (error) { $('sub').textContent = 'Couldn’t update just now. Trying again in 30 seconds.'; return }
+    if (!v) return show('gone')
+    show('live')
+    const name = v.name || 'A paddler'
+    document.title = name + ' · live on Rafta'
+    $('title').textContent = v.ended_at ? name + ' has finished' : name + ' is out on a trip'
+    const lastAt = v.seen_at || v.last_at || v.started_at // last time their phone checked in
+    const quietMin = (Date.now() - Date.parse(lastAt)) / 60000
+    const posMin = v.last_at ? (Date.now() - Date.parse(v.last_at)) / 60000 : Infinity
+    if (v.ended_at) {
+      $('status').textContent = 'Finished at ' + clock(v.ended_at)
+      $('dot').className = 'dot'
+    } else if (!v.last_at) {
+      $('status').textContent = 'Waiting for the first update'
+      $('dot').className = 'dot on'
+    } else {
+      $('status').textContent = 'Last update ' + ago(lastAt) + (quietMin >= 2 ? ' (' + clock(lastAt) + ')' : '')
+      $('status').className = quietMin > 60 ? 'stale' : ''
+      $('dot').className = quietMin > 15 ? 'dot' : 'dot on'
+    }
+    $('sub').textContent = 'Started ' + clock(v.started_at) + ', ' + day(v.started_at) +
+      (!v.ended_at && v.last_at && quietMin <= 15 ? '. ' + (WORD[v.mode] || 'Out').replace(/^./, (c) => c.toUpperCase()) + ' right now.' : '.')
+    $('worried').hidden = !!v.ended_at || quietMin <= 60
+    $('speed').textContent = !v.ended_at && posMin <= 10 && v.speed != null ? (v.speed * 3.6).toFixed(1) + ' km/h' : '–'
+    $('dist').textContent = km(v.distance_m || 0)
+    $('time').textContent = v.moving_s ? dur(v.moving_s) : '–'
+    if (v.lat != null) {
+      const ll = v.lat.toFixed(5) + ', ' + v.lng.toFixed(5)
+      $('coords').textContent = ll + (v.accuracy ? ' (to about ' + Math.round(v.accuracy) + ' m)' : '') +
+        (posMin - quietMin > 10 ? ', ' + ago(v.last_at) + '. They may have stopped, or lost GPS under cover.' : '')
+      $('maps').hidden = $('copy').hidden = false
+      $('maps').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(ll)
+      $('copy').onclick = async () => { await navigator.clipboard.writeText(ll); $('copy').textContent = 'Copied' }
+      draw(v)
+    } else {
+      $('coords').textContent = 'not yet'
+      $('maps').hidden = $('copy').hidden = true
+    }
+  }
+
+  load()
+  setInterval(() => { if (!document.hidden) load() }, 30000)
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) load() })
+})()
+</script>
+</body></html>
