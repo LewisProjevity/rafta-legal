@@ -4,7 +4,8 @@
       {
         "appIDs": ["VPA9CQ3HW7.com.projevity.rafta"],
         "components": [
-          { "/": "/auth/*", "comment": "Email confirmation and password reset" }
+          { "/": "/auth/*", "comment": "Email confirmation and password reset" },
+          { "/": "/plan/*", "comment": "Shared trip plans" }
         ]
       }
     ]
