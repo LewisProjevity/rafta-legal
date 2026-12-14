@@ -1,11 +1,15 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "com.projevity.rafta",
       "sha256_cert_fingerprints": [
-        "70:EA:DE:24:9E:8F:9E:B7:22:A0:51:AA:41:47:68:AF:B9:42:1F:21:AC:89:BA:99:7D:65:DB:86:4D:0E:CF:C3"
+        "92:60:4E:5E:41:B1:58:98:89:F6:5B:62:60:D6:06:7F:40:62:7F:2B:1B:2C:BA:11:76:B0:F2:B0:E9:24:96:B8",
+        "70:EA:DE:24:9E:8F:9E:B7:22:A0:51:AA:41:47:68:AF:B9:42:1F:21:AC:89:BA:99:7D:65:DB:86:4D:0E:CF:C3",
+        "1F:E5:E9:D0:1C:0E:15:96:A4:D1:2B:87:0F:AF:36:DC:76:8C:DF:89:4D:D5:F4:26:07:26:49:48:D1:81:1C:8C"
       ]
     }
   }
