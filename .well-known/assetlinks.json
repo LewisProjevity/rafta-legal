@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.projevity.rafta",
+      "sha256_cert_fingerprints": [
+        "70:EA:DE:24:9E:8F:9E:B7:22:A0:51:AA:41:47:68:AF:B9:42:1F:21:AC:89:BA:99:7D:65:DB:86:4D:0E:CF:C3"
+      ]
+    }
+  }
+]
